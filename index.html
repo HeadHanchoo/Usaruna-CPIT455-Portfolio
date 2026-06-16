@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Usaruna group evidence portfolio for CPIT455 Software Engineering II">
+  <title>Usaruna Evidence Portfolio | CPIT455</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f8;
+      --text: #16324f;
+      --muted: #5b6b7c;
+      --primary: #1fc7a1;
+      --primary-dark: #18a989;
+      --navy: #234a84;
+      --navy-deep: #102a4b;
+      --border: #d9e3ee;
+      --shadow: 0 18px 45px rgba(22, 50, 79, 0.12);
+      --soft-shadow: 0 10px 28px rgba(22, 50, 79, 0.08);
+      --radius: 20px;
+      --pattern-x: 0px;
+      --pattern-y: 0px;
+      --glow-x: 50%;
+      --glow-y: 18%;
+      --scroll-shift: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(31, 199, 161, 0.34), transparent 27%),
+        radial-gradient(circle at 12% calc(8% + var(--scroll-shift)), rgba(35, 74, 132, 0.2), transparent 26%),
+        radial-gradient(circle at 85% calc(20% - var(--scroll-shift)), rgba(31, 199, 161, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(31,199,161,0.11) 0 10%, transparent 10% 23%, rgba(35,74,132,0.09) 23% 34%, transparent 34% 100%),
+        repeating-linear-gradient(120deg, rgba(31,199,161,0.1) 0 1px, transparent 1px 52px),
+        linear-gradient(90deg, rgba(35,74,132,0.09) 1px, transparent 1px),
+        linear-gradient(rgba(31,199,161,0.09) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, auto, auto, 360px 360px, 260px 260px, 78px 78px, 78px 78px, auto;
+      background-position: center, center, center, calc(var(--pattern-x) * -0.6) calc(var(--pattern-y) * -0.6), calc(var(--pattern-x) * -1) calc(var(--pattern-y) * -1), var(--pattern-x) 0, 0 var(--pattern-y), center;
+      font-family: "Aptos", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0, rgba(255,255,255,0.42), transparent 40%),
+        linear-gradient(180deg, rgba(255,255,255,0.18), rgba(245,247,251,0.74) 62%);
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-bg::before,
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      transition: transform 0.16s ease-out;
+    }
+
+    .ambient-bg::before {
+      background:
+        radial-gradient(circle, rgba(31,199,161,0.34) 0 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(35,74,132,0.24) 0 1.5px, transparent 2px);
+      background-size: 86px 86px, 142px 142px;
+      background-position: var(--pattern-x) var(--pattern-y), calc(var(--pattern-x) * -1) calc(var(--pattern-y) * -1);
+      opacity: 0.28;
+      transform: translate3d(calc(var(--pattern-x) * -0.8), calc(var(--pattern-y) * -0.8), 0);
+    }
+
+    .ambient-bg::after {
+      background:
+        linear-gradient(135deg, transparent 0 42%, rgba(31,199,161,0.16) 42% 43%, transparent 43% 100%),
+        linear-gradient(45deg, transparent 0 58%, rgba(35,74,132,0.13) 58% 59%, transparent 59% 100%);
+      background-size: 120px 120px;
+      opacity: 0.42;
+      transform: translate3d(calc(var(--pattern-x) * 0.5), calc(var(--scroll-shift) * -0.4), 0);
+    }
+
+    .ambient-bg span {
+      position: absolute;
+      display: block;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(31, 199, 161, 0.26);
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.62), rgba(31,199,161,0.18)),
+        rgba(255,255,255,0.28);
+      box-shadow: 0 30px 70px rgba(22, 50, 79, 0.12);
+      transform: translate3d(calc(var(--pattern-x) * var(--mx)), calc(var(--pattern-y) * var(--my) + var(--scroll-shift) * var(--sy)), 0) rotate(var(--r));
+    }
+
+    .ambient-bg span:nth-child(1) {
+      left: 5%;
+      top: 18%;
+      --mx: 0.4;
+      --my: 0.2;
+      --sy: 0.25;
+      --r: 18deg;
+    }
+
+    .ambient-bg span:nth-child(2) {
+      right: 8%;
+      top: 38%;
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      --mx: -0.32;
+      --my: 0.36;
+      --sy: -0.18;
+      --r: -16deg;
+    }
+
+    .ambient-bg span:nth-child(3) {
+      left: 16%;
+      bottom: 12%;
+      width: 190px;
+      height: 190px;
+      border-radius: 42px;
+      --mx: 0.18;
+      --my: -0.38;
+      --sy: 0.14;
+      --r: 45deg;
+    }
+
+    .ambient-bg span:nth-child(4) {
+      right: 18%;
+      bottom: 4%;
+      width: 130px;
+      height: 130px;
+      border-color: rgba(35, 74, 132, 0.14);
+      --mx: -0.24;
+      --my: -0.2;
+      --sy: 0.22;
+      --r: 28deg;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(217, 227, 238, 0.85);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy-deep);
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 38px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(31, 199, 161, 0.26);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--primary-dark);
+      background: rgba(31, 199, 161, 0.12);
+    }
+
+    .nav-pill {
+      justify-self: end;
+      padding: 9px 13px;
+      border: 1px solid rgba(31, 199, 161, 0.34);
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: rgba(31, 199, 161, 0.1);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .member-slider {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      z-index: 18;
+      width: 230px;
+      padding: 10px 0;
+      border: 1px solid rgba(217, 227, 238, 0.8);
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.94), rgba(238,243,248,0.88)),
+        var(--surface);
+      box-shadow: 0 22px 55px rgba(22, 50, 79, 0.16);
+      backdrop-filter: blur(16px);
+      transform: translateY(-50%);
+    }
+
+    .member-slider::before {
+      content: "";
+      position: absolute;
+      inset: 12px auto 12px 18px;
+      width: 2px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(31,199,161,0.18), rgba(35,74,132,0.14));
+    }
+
+    .member-slider a {
+      --member: var(--primary);
+      --member-soft: rgba(31, 199, 161, 0.12);
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 14px;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 14px 8px 18px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: color 0.22s ease, background 0.22s ease, padding 0.22s ease;
+    }
+
+    .member-slider a[data-member-link="reuse"] {
+      --member: #1fc7a1;
+      --member-soft: rgba(31, 199, 161, 0.14);
+    }
+
+    .member-slider a[data-member-link="dependability"] {
+      --member: #3b82f6;
+      --member-soft: rgba(59, 130, 246, 0.13);
+    }
+
+    .member-slider a[data-member-link="security"] {
+      --member: #a855f7;
+      --member-soft: rgba(168, 85, 247, 0.13);
+    }
+
+    .member-slider a[data-member-link="cloud"] {
+      --member: #f59e0b;
+      --member-soft: rgba(245, 158, 11, 0.15);
+    }
+
+    .member-slider a[data-member-link="testing"] {
+      --member: #ef4444;
+      --member-soft: rgba(239, 68, 68, 0.12);
+    }
+
+    .member-slider a + a {
+      border-top: 1px solid rgba(217, 227, 238, 0.56);
+    }
+
+    .member-slider .num {
+      color: #8ba1b5;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .member-slider .dot {
+      justify-self: end;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(91, 107, 124, 0.35);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .member-slider a:hover,
+    .member-slider a.is-active {
+      color: var(--navy-deep);
+      background: var(--member-soft);
+      padding-left: 24px;
+    }
+
+    .member-slider a.is-active {
+      box-shadow: inset 3px 0 0 var(--member);
+      font-weight: 900;
+    }
+
+    .member-slider a.is-active .num {
+      color: var(--member);
+    }
+
+    .member-slider a.is-active .dot {
+      background: var(--member);
+      box-shadow: 0 0 0 6px var(--member-soft), 0 0 18px color-mix(in srgb, var(--member) 62%, transparent);
+      transform: scale(1.1);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 680px;
+      color: white;
+      background:
+        linear-gradient(120deg, rgba(16, 42, 75, 0.96), rgba(35, 74, 132, 0.9) 52%, rgba(24, 169, 137, 0.9)),
+        var(--navy);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255,255,255,0.18), transparent 18%),
+        radial-gradient(circle at 78% 18%, rgba(31,199,161,0.26), transparent 20%),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: auto, auto, 88px 88px, 88px 88px;
+      opacity: 0.82;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) 360px;
+      gap: 42px;
+      align-items: center;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 96px 0 74px;
+    }
+
+    .feature-ticker {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      background:
+        linear-gradient(90deg, rgba(16,42,75,0.92), rgba(20,73,109,0.86) 22%, rgba(24,169,137,0.84) 78%, rgba(16,42,75,0.92)),
+        rgba(16,42,75,0.86);
+      box-shadow: 0 -18px 45px rgba(16,42,75,0.22);
+    }
+
+    .feature-ticker::before,
+    .feature-ticker::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
+      width: 120px;
+      pointer-events: none;
+    }
+
+    .feature-ticker::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(16,42,75,0.96), transparent);
+    }
+
+    .feature-ticker::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(16,42,75,0.96), transparent);
+    }
+
+    .feature-track {
+      display: flex;
+      width: max-content;
+      min-width: 200%;
+      animation: feature-slide 42s linear infinite;
+    }
+
+    .feature-ticker:hover .feature-track {
+      animation-play-state: paused;
+    }
+
+    .feature-track span {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 58px;
+      padding: 0 46px;
+      color: #eefaf7;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .feature-track span::before {
+      content: "+";
+      position: absolute;
+      left: 16px;
+      color: #b9fff0;
+      text-shadow: 0 0 14px rgba(31,199,161,0.78);
+    }
+
+    .eyebrow,
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #9af4df;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+      font-size: clamp(3.4rem, 8vw, 6.9rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 18px 0 0;
+      color: #cce2f0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 20px 0 0;
+      color: #e7f6f4;
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(16, 42, 75, 0.18);
+    }
+
+    .button.primary {
+      color: var(--navy-deep);
+      background: #ffffff;
+    }
+
+    .button.secondary {
+      color: white;
+      border-color: rgba(255,255,255,0.36);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .market-panel {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      min-height: 0;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08)),
+        rgba(255,255,255,0.1);
+      box-shadow: 0 28px 65px rgba(0,0,0,0.2);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .market-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 8%, rgba(31,199,161,0.34), transparent 34%),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: auto, 42px 42px, 42px 42px;
+      opacity: 0.75;
+    }
+
+    .market-card {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 9px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(255,255,255,0.94);
+      color: var(--text);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.13);
+    }
+
+    .product-preview {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.38);
+      background: white;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.18);
+    }
+
+    .product-art {
+      position: relative;
+      min-height: 190px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 26% 32%, rgba(255,255,255,0.88), transparent 16%),
+        radial-gradient(circle at 72% 28%, rgba(255,209,102,0.85), transparent 20%),
+        linear-gradient(135deg, var(--product-a, #1fc7a1), var(--product-b, #38bdf8) 52%, var(--product-c, #f59e0b));
+      transition: background 0.55s ease;
+    }
+
+    .product-art::before,
+    .product-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.28);
+      transform: rotate(18deg);
+    }
+
+    .product-art::before {
+      right: 32px;
+      top: 34px;
+      width: 105px;
+      height: 105px;
+    }
+
+    .product-art::after {
+      left: 30px;
+      bottom: -22px;
+      width: 145px;
+      height: 145px;
+      border-radius: 44px;
+      background: rgba(255,255,255,0.2);
+      transform: rotate(-22deg);
+    }
+
+    .seller-badge,
+    .rating-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--navy-deep);
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 12px 26px rgba(16,42,75,0.16);
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .rating-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      color: #7c2d12;
+      background: #fff7d6;
+    }
+
+    .product-body {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .product-preview.is-switching .product-body,
+    .product-preview.is-switching .seller-badge,
+    .product-preview.is-switching .rating-badge {
+      animation: product-pop 0.55s ease;
+    }
+
+    .product-body h3 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .product-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .product-tags span {
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: #0f4f43;
+      background: rgba(31,199,161,0.12);
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .product-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .product-meta div {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+    }
+
+    .product-meta span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .product-meta strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--navy-deep);
+      font-size: 0.96rem;
+    }
+
+    .product-action {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, #234a84, #1fc7a1);
+      box-shadow: 0 14px 28px rgba(31,199,161,0.24);
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .product-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: -2px;
+    }
+
+    .product-dots button {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #c7d7e5;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .product-dots button.is-active {
+      width: 24px;
+      background: var(--primary);
+    }
+
+    .member-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .member-cloud span,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #0f4f43;
+      background: rgba(222, 250, 242, 0.95);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .hero-logo-card {
+      display: inline-flex;
+      align-items: center;
+      max-width: min(520px, 100%);
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.18);
+    }
+
+    .hero-logo-card img {
+      display: block;
+      width: min(380px, 76vw);
+      max-height: 112px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 72px 0;
+    }
+
+    .section {
+      scroll-margin-top: 92px;
+      margin-bottom: 72px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(260px, 0.55fr);
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--navy-deep);
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card,
+    .metric,
+    .concept-card,
+    .table-wrap,
+    .reflection,
+    .conclusion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+    }
+
+    .overview-copy,
+    .flow-card {
+      padding: 28px;
+    }
+
+    .overview-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .flow-card {
+      display: grid;
+      gap: 14px;
+      background:
+        linear-gradient(135deg, rgba(31,199,161,0.1), rgba(35,74,132,0.05)),
+        var(--surface);
+    }
+
+    .flow-step {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .flow-step span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      min-height: 170px;
+      padding: 20px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .team-card:hover,
+    .concept-card:hover,
+    .metric:hover {
+      transform: translateY(-4px);
+      border-color: rgba(31,199,161,0.5);
+      box-shadow: var(--shadow);
+    }
+
+    .team-card:nth-child(1) {
+      --member: #1fc7a1;
+    }
+
+    .team-card:nth-child(2) {
+      --member: #3b82f6;
+    }
+
+    .team-card:nth-child(3) {
+      --member: #a855f7;
+    }
+
+    .team-card:nth-child(4) {
+      --member: #f59e0b;
+    }
+
+    .team-card:nth-child(5) {
+      --member: #ef4444;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      color: white;
+      background: linear-gradient(135deg, var(--navy), var(--member, var(--primary)));
+      font-weight: 900;
+    }
+
+    .team-card h3,
+    .concept-card h3,
+    .metric h3 {
+      margin: 0 0 8px;
+      color: var(--navy-deep);
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .team-card p,
+    .concept-card p,
+    .metric p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .concept-section {
+      --member: var(--primary);
+      --member-dark: var(--primary-dark);
+      --member-soft: rgba(31,199,161,0.12);
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    #reuse {
+      --member: #1fc7a1;
+      --member-dark: #13997c;
+      --member-soft: rgba(31,199,161,0.14);
+    }
+
+    #dependability {
+      --member: #3b82f6;
+      --member-dark: #2563eb;
+      --member-soft: rgba(59,130,246,0.13);
+    }
+
+    #security {
+      --member: #a855f7;
+      --member-dark: #7e22ce;
+      --member-soft: rgba(168,85,247,0.13);
+    }
+
+    #cloud {
+      --member: #f59e0b;
+      --member-dark: #b45309;
+      --member-soft: rgba(245,158,11,0.15);
+    }
+
+    #testing {
+      --member: #ef4444;
+      --member-dark: #b91c1c;
+      --member-soft: rgba(239,68,68,0.12);
+    }
+
+    .person-panel {
+      position: sticky;
+      top: 92px;
+      padding: 24px;
+      overflow: hidden;
+      color: white;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--member) 52%, transparent), transparent 32%),
+        linear-gradient(145deg, var(--navy-deep), color-mix(in srgb, var(--member-dark) 58%, var(--navy)));
+      box-shadow: var(--shadow);
+    }
+
+    .person-panel::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 130px;
+      height: 130px;
+      border: 24px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+    }
+
+    .person-panel span {
+      display: inline-flex;
+      margin-bottom: 22px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #dafbf3;
+      background: rgba(255,255,255,0.12);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .person-panel h2 {
+      color: white;
+      font-size: 1.9rem;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+    }
+
+    .person-panel p {
+      position: relative;
+      z-index: 1;
+      color: #dcebf4;
+      font-size: 0.94rem;
+    }
+
+    .concept-content {
+      display: grid;
+      gap: 16px;
+    }
+
+    .concept-card {
+      padding: 22px;
+    }
+
+    .code-evidence {
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--member) 34%, #d9e3ee);
+      border-radius: 18px;
+      background: #0f172a;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .code-evidence header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    }
+
+    .code-evidence header span {
+      color: color-mix(in srgb, var(--member) 74%, white);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .code-evidence header strong {
+      color: #dbeafe;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .code-evidence pre {
+      margin: 0;
+      padding: 22px;
+      overflow-x: auto;
+      color: #dbeafe;
+      font-family: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      tab-size: 2;
+    }
+
+    .code-evidence code {
+      font-family: inherit;
+    }
+
+    .code-evidence .comment {
+      color: #7c8da8;
+      font-style: italic;
+    }
+
+    .code-evidence .key {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .code-evidence .str {
+      color: #fbbf24;
+      font-weight: 750;
+    }
+
+    .code-evidence .fn {
+      color: #60a5fa;
+      font-weight: 800;
+    }
+
+    .code-evidence .op {
+      color: #f472b6;
+      font-weight: 800;
+    }
+
+    .point-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .point {
+      position: relative;
+      min-height: 88px;
+      padding: 16px 16px 16px 42px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff, #f8fbfd);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .point::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      background: var(--member);
+      box-shadow: 0 0 0 6px var(--member-soft);
+    }
+
+    .connection {
+      padding: 20px;
+      border: 1px solid color-mix(in srgb, var(--member) 42%, transparent);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--member-soft), rgba(35,74,132,0.05));
+    }
+
+    .connection strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--member-dark);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .connection p {
+      margin: 0;
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      padding: 22px;
+    }
+
+    .metric span {
+      display: inline-flex;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .proof-stat {
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 86% 12%, var(--member-soft, rgba(31,199,161,0.16)), transparent 42%),
+        rgba(255,255,255,0.92);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .proof-stat:nth-child(1) {
+      --member: #1fc7a1;
+      --member-soft: rgba(31,199,161,0.16);
+    }
+
+    .proof-stat:nth-child(2) {
+      --member: #3b82f6;
+      --member-soft: rgba(59,130,246,0.15);
+    }
+
+    .proof-stat:nth-child(3) {
+      --member: #a855f7;
+      --member-soft: rgba(168,85,247,0.14);
+    }
+
+    .proof-stat:nth-child(4) {
+      --member: #f59e0b;
+      --member-soft: rgba(245,158,11,0.16);
+    }
+
+    .proof-stat:nth-child(5) {
+      --member: #ef4444;
+      --member-soft: rgba(239,68,68,0.14);
+    }
+
+    .proof-stat strong {
+      display: block;
+      color: var(--member);
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .proof-stat span {
+      display: block;
+      margin-top: 12px;
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .proof-stat p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .system-flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(31,199,161,0.09), rgba(35,74,132,0.06)),
+        rgba(255,255,255,0.86);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .flow-node {
+      position: relative;
+      min-height: 156px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 24px rgba(22, 50, 79, 0.06);
+    }
+
+    .flow-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background:
+        linear-gradient(135deg, var(--primary), #7cebd5);
+      box-shadow: 0 0 0 5px rgba(31,199,161,0.12);
+      transform: translateY(-50%);
+    }
+
+    .flow-node b {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 14px;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      font-size: 0.78rem;
+    }
+
+    .flow-node h3 {
+      margin: 0 0 8px;
+      color: var(--navy-deep);
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .flow-node p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ui-mock {
+      min-height: 260px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, #ffffff, #f7fbfd);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mock-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #c9d8e7;
+    }
+
+    .mock-label {
+      color: var(--primary-dark);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .product-visual,
+    .checkout-visual,
+    .seller-visual,
+    .security-visual,
+    .cart-visual {
+      display: grid;
+      gap: 10px;
+    }
+
+    .image-block {
+      height: 82px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 35% 40%, rgba(255,255,255,0.9), transparent 18%),
+        linear-gradient(135deg, rgba(31,199,161,0.65), rgba(35,74,132,0.78));
+    }
+
+    .mock-line {
+      height: 9px;
+      border-radius: 999px;
+      background: #dce7f1;
+    }
+
+    .mock-line.short {
+      width: 64%;
+    }
+
+    .cart-row,
+    .seller-row,
+    .security-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 36px;
+      gap: 9px;
+      align-items: center;
+      padding: 9px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+    }
+
+    .cart-row i,
+    .seller-row i,
+    .security-row i {
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7cebd5);
+    }
+
+    .cart-row strong,
+    .seller-row strong,
+    .security-row strong {
+      color: var(--navy-deep);
+      font-size: 0.78rem;
+    }
+
+    .cart-row span,
+    .seller-row span,
+    .security-row span {
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-align: right;
+    }
+
+    .mock-button {
+      display: grid;
+      place-items: center;
+      min-height: 38px;
+      margin-top: 14px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .table-wrap {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th,
+    td {
+      padding: 17px 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--navy-deep);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    td:first-child,
+    td:nth-child(2) {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .reflection,
+    .conclusion {
+      padding: 30px;
+      background:
+        linear-gradient(135deg, rgba(31,199,161,0.1), rgba(255,255,255,0.8)),
+        white;
+    }
+
+    .reflection p,
+    .conclusion p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .conclusion {
+      color: white;
+      background:
+        radial-gradient(circle at 78% 20%, rgba(31,199,161,0.32), transparent 30%),
+        linear-gradient(135deg, var(--navy-deep), var(--navy));
+    }
+
+    .conclusion h2,
+    .conclusion p,
+    .conclusion .section-label {
+      color: white;
+    }
+
+    .footer {
+      padding: 28px 18px 46px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @keyframes feature-slide {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes product-pop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (min-width: 1260px) {
+      .nav,
+      .hero-inner,
+      main {
+        width: min(1040px, calc(100% - 340px));
+        margin-left: max(34px, calc((100% - 1180px) / 2));
+        margin-right: auto;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.58s ease, transform 0.58s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .button,
+      .team-card,
+      .concept-card,
+      .metric {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .feature-track {
+        animation: none;
+      }
+
+      .product-preview.is-switching .product-body,
+      .product-preview.is-switching .seller-badge,
+      .product-preview.is-switching .rating-badge {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav,
+      .hero-inner,
+      .section-head,
+      .overview-grid,
+      .system-flow,
+      .concept-section {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        justify-items: center;
+      }
+
+      .nav-pill {
+        justify-self: center;
+      }
+
+      .hero-inner {
+        padding-top: 70px;
+      }
+
+      .feature-track span {
+        min-height: 52px;
+        padding: 0 36px;
+        font-size: 0.7rem;
+      }
+
+      .team-grid,
+      .metrics-grid,
+      .proof-strip,
+      .mockup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-node:not(:last-child)::after {
+        display: none;
+      }
+
+      .person-panel {
+        position: relative;
+        top: auto;
+      }
+
+      .member-slider {
+        right: 12px;
+        width: 216px;
+      }
+
+      .ambient-bg span {
+        opacity: 0.6;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        position: relative;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 3px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+      }
+
+      h1 {
+        font-size: 3.1rem;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        width: min(100% - 28px, 1180px);
+        padding: 54px 0 48px;
+      }
+
+      main {
+        width: min(100% - 28px, 1180px);
+        padding: 48px 0;
+      }
+
+      .market-panel {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .product-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .team-grid,
+      .metrics-grid,
+      .proof-strip,
+      .mockup-grid,
+      .point-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        margin-bottom: 52px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        font-size: 0.86rem;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 720px;
+      }
+
+      .member-slider {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <img src="assets/usaruna-logo.png" alt="">
+        </span>
+        Usaruna Evidence Portfolio
+      </a>
+      <div class="nav-links">
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#team" data-nav="team">Team</a>
+        <a href="#reuse" data-nav="reuse">Reuse</a>
+        <a href="#dependability" data-nav="dependability">Dependability</a>
+        <a href="#security" data-nav="security">Security</a>
+        <a href="#cloud" data-nav="cloud">Cloud</a>
+        <a href="#testing" data-nav="testing">Testing</a>
+        <a href="#reflection" data-nav="reflection">Reflection</a>
+      </div>
+      <span class="nav-pill">CPIT455</span>
+    </nav>
+  </header>
+
+  <aside class="member-slider" aria-label="Team member evidence navigation">
+    <a href="#reuse" data-member-link="reuse">
+      <span class="num">01</span>
+      <span>Anas Ibrahim</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+    <a href="#dependability" data-member-link="dependability">
+      <span class="num">02</span>
+      <span>Khaled Baali</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+    <a href="#security" data-member-link="security">
+      <span class="num">03</span>
+      <span>Rami Jameel</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+    <a href="#cloud" data-member-link="cloud">
+      <span class="num">04</span>
+      <span>Ahmed Aljohani</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+    <a href="#testing" data-member-link="testing">
+      <span class="num">05</span>
+      <span>Bassam Barak</span>
+      <span class="dot" aria-hidden="true"></span>
+    </a>
+  </aside>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-logo-card">
+          <img src="assets/usaruna-logo.png" alt="Usaruna logo">
+        </div>
+        <p class="eyebrow">CPIT455 Software Engineering II</p>
+        <h1>Usaruna Evidence Portfolio</h1>
+        <p class="subtitle">Combined group evidence for the Usaruna project</p>
+        <p class="hero-copy">
+          This website presents our individual evidence for the Usaruna project. Each member focused on one software engineering concept from CPIT455 and connected it to a real implementation in the system.
+        </p>
+        <div class="member-cloud" aria-label="Group members">
+          <span>Anas Ibrahim</span>
+          <span>Khaled Baali</span>
+          <span>Rami Jameel</span>
+          <span>Ahmed Aljohani</span>
+          <span>Bassam Barak</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#overview">View Project Evidence</a>
+          <a class="button secondary" href="#team">Meet the Team</a>
+        </div>
+      </div>
+
+      <div class="market-panel" aria-label="Usaruna marketplace product preview">
+        <article class="product-preview">
+          <div class="product-art">
+            <span class="seller-badge" data-product-seller>Verified family seller</span>
+            <span class="rating-badge" data-product-rating>4.9 trust rating</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3 data-product-title>Homemade Gift Box</h3>
+              <p data-product-desc>A marketplace product preview showing how customers discover family-made products in Usaruna.</p>
+            </div>
+            <div class="product-tags" data-product-tags>
+              <span>Local</span>
+              <span>In stock</span>
+              <span>Secure</span>
+            </div>
+            <div class="product-meta">
+              <div>
+                <span>Price</span>
+                <strong data-product-price>89 SAR</strong>
+              </div>
+              <div>
+                <span>Checkout</span>
+                <strong data-product-proof>RPC Safe</strong>
+              </div>
+            </div>
+            <div class="product-action">Add to cart · merge after login</div>
+            <div class="product-dots" aria-label="Product preview selector">
+              <button class="is-active" type="button" aria-label="Show gift box preview" data-product-dot="0"></button>
+              <button type="button" aria-label="Show sweets preview" data-product-dot="1"></button>
+              <button type="button" aria-label="Show crafts preview" data-product-dot="2"></button>
+              <button type="button" aria-label="Show clothing preview" data-product-dot="3"></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="feature-ticker" aria-label="Usaruna website feature highlights">
+      <div class="feature-track">
+        <span>Multi-vendor marketplace</span>
+        <span>Productive family stores</span>
+        <span>Customer product browsing</span>
+        <span>Guest and user cart</span>
+        <span>Cart merge after login</span>
+        <span>ACID checkout flow</span>
+        <span>Live stock validation</span>
+        <span>Producer order management</span>
+        <span>Secure user permissions</span>
+        <span>Product image storage</span>
+        <span>Order tracking evidence</span>
+        <span>Testing and risk proof</span>
+        <span>Multi-vendor marketplace</span>
+        <span>Productive family stores</span>
+        <span>Customer product browsing</span>
+        <span>Guest and user cart</span>
+        <span>Cart merge after login</span>
+        <span>ACID checkout flow</span>
+        <span>Live stock validation</span>
+        <span>Producer order management</span>
+        <span>Secure user permissions</span>
+        <span>Product image storage</span>
+        <span>Order tracking evidence</span>
+        <span>Testing and risk proof</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section reveal" id="overview">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Project Overview</p>
+          <h2>From informal selling to an organized marketplace.</h2>
+        </div>
+        <p>
+          Usaruna is a multi-vendor platform for Saudi productive families, built around real e-commerce workflows and CPIT455 evidence.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="card overview-copy">
+          <p>
+            Usaruna is a multi-vendor e-commerce platform designed to support Saudi productive families. The platform helps producers move from informal selling through WhatsApp and Instagram to a more organized marketplace where they can list products, manage orders, and reach customers. Customers can browse products, use a cart, complete checkout, and track their orders. The project uses React, Vite, TailwindCSS, Supabase, PostgreSQL, Supabase Auth, Storage, Row-Level Security policies, and testing tools.
+          </p>
+          <div class="tech-stack" aria-label="Technology stack">
+            <span class="tag">React</span>
+            <span class="tag">Vite</span>
+            <span class="tag">TailwindCSS</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">RLS</span>
+            <span class="tag">Vitest</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </article>
+
+        <article class="card flow-card">
+          <div class="flow-step">
+            <span>Problem</span>
+            <p>Productive families often do not have one clear and organized place to sell their products.</p>
+          </div>
+          <div class="flow-step">
+            <span>Solution</span>
+            <p>Usaruna provides a shared marketplace that organizes products, orders, carts, checkout, and seller management.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="proof-metrics">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Proof Metrics</p>
+          <h2>A quick proof board for the project.</h2>
+        </div>
+        <p>
+          These numbers summarize the evidence story: one marketplace system, five course concepts, and a focused set of risks and proof artifacts.
+        </p>
+      </div>
+
+      <div class="proof-strip">
+        <article class="proof-stat">
+          <strong>5</strong>
+          <span>Members</span>
+          <p>Each member owned one CPIT455 evidence area.</p>
+        </article>
+        <article class="proof-stat">
+          <strong>5</strong>
+          <span>Concepts</span>
+          <p>Reuse, dependability, security, cloud, and testing.</p>
+        </article>
+        <article class="proof-stat">
+          <strong>1</strong>
+          <span>Marketplace</span>
+          <p>Usaruna connects customers with productive families.</p>
+        </article>
+        <article class="proof-stat">
+          <strong>6</strong>
+          <span>Key Risks</span>
+          <p>Overselling, access, stale carts, checkout, producer scope, demo risk.</p>
+        </article>
+        <article class="proof-stat">
+          <strong>5</strong>
+          <span>Code Blocks</span>
+          <p>Each concept includes technical evidence from the system.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="system-flow">
+      <div class="section-head">
+        <div>
+          <p class="section-label">System Flow</p>
+          <h2>How Usaruna moves from browsing to producer fulfillment.</h2>
+        </div>
+        <p>
+          The flow connects the user experience to the engineering evidence: cart reliability, checkout safety, database rules, and producer order ownership.
+        </p>
+      </div>
+
+      <div class="system-flow" aria-label="Usaruna system flow">
+        <article class="flow-node">
+          <b>01</b>
+          <h3>Customer Browses</h3>
+          <p>Customers explore products from multiple productive families in one marketplace.</p>
+        </article>
+        <article class="flow-node">
+          <b>02</b>
+          <h3>Cart Builds</h3>
+          <p>Guest carts use localStorage, while logged-in carts use Supabase cart_items.</p>
+        </article>
+        <article class="flow-node">
+          <b>03</b>
+          <h3>Login Merges</h3>
+          <p>Guest items merge into the account cart without losing quantities.</p>
+        </article>
+        <article class="flow-node">
+          <b>04</b>
+          <h3>place_order Runs</h3>
+          <p>The RPC validates stock, creates orders, inserts items, and clears the cart.</p>
+        </article>
+        <article class="flow-node">
+          <b>05</b>
+          <h3>RLS Protects</h3>
+          <p>Customers and producers only access the rows they are allowed to access.</p>
+        </article>
+        <article class="flow-node">
+          <b>06</b>
+          <h3>Producer Fulfills</h3>
+          <p>Each producer manages their own order items and updates status safely.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="ui-mockups">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Mini UI Mockups</p>
+          <h2>Small product-style views for the main Usaruna workflows.</h2>
+        </div>
+        <p>
+          These are lightweight interface cards that make the portfolio feel closer to the actual marketplace experience.
+        </p>
+      </div>
+
+      <div class="mockup-grid">
+        <article class="ui-mock">
+          <div class="mock-top">
+            <span class="mock-label">Product Card</span>
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="product-visual">
+            <div class="image-block"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-button">Add to Cart</div>
+          </div>
+        </article>
+        <article class="ui-mock">
+          <div class="mock-top">
+            <span class="mock-label">Cart Drawer</span>
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="cart-visual">
+            <div class="cart-row"><i></i><strong>Family Product</strong><span>x2</span></div>
+            <div class="cart-row"><i></i><strong>Gift Item</strong><span>x1</span></div>
+            <div class="mock-button">Checkout</div>
+          </div>
+        </article>
+        <article class="ui-mock">
+          <div class="mock-top">
+            <span class="mock-label">Checkout</span>
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="checkout-visual">
+            <div class="mock-line"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-button">place_order</div>
+          </div>
+        </article>
+        <article class="ui-mock">
+          <div class="mock-top">
+            <span class="mock-label">Producer Orders</span>
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="seller-visual">
+            <div class="seller-row"><i></i><strong>Order Item</strong><span>New</span></div>
+            <div class="seller-row"><i></i><strong>Status</strong><span>Ready</span></div>
+            <div class="mock-button">Update Status</div>
+          </div>
+        </article>
+        <article class="ui-mock">
+          <div class="mock-top">
+            <span class="mock-label">Security</span>
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="security-visual">
+            <div class="security-row"><i></i><strong>Auth UID</strong><span>OK</span></div>
+            <div class="security-row"><i></i><strong>RLS Policy</strong><span>Scoped</span></div>
+            <div class="mock-button">Access Allowed</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="team">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Team Contribution Overview</p>
+          <h2>Each member connected one course concept to real evidence.</h2>
+        </div>
+        <p>
+          We divided the work based on CPIT455 concepts rather than only system pages. Each member studied one software engineering concept and connected it to real evidence from Usaruna.
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <article class="card team-card">
+          <div class="avatar">AI</div>
+          <h3>Anas Ibrahim</h3>
+          <p>Software Reuse</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar">KB</div>
+          <h3>Khaled Baali</h3>
+          <p>Dependability / Reliability</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar">RJ</div>
+          <h3>Rami Jameel</h3>
+          <p>Security / Access Control</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar">AA</div>
+          <h3>Ahmed Aljohani</h3>
+          <p>Distributed / Cloud Architecture</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar">BB</div>
+          <h3>Bassam Barak</h3>
+          <p>Testing / Risk Analysis</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="concept-section reveal" id="reuse">
+      <aside class="person-panel">
+        <span>Software Reuse</span>
+        <h2>Anas Ibrahim</h2>
+        <p>Anas focused on how Usaruna reused existing frameworks, services, libraries, and platform capabilities instead of building every part from scratch.</p>
+      </aside>
+      <div class="concept-content">
+        <article class="concept-card">
+          <h3>Reuse Evidence</h3>
+          <div class="point-grid">
+            <div class="point">React and React DOM were used as the main UI framework.</div>
+            <div class="point">Vite was used as the development and build tool.</div>
+            <div class="point">TailwindCSS was used as the styling system.</div>
+            <div class="point">Supabase was used for database, authentication, storage, API access, and RPC calls.</div>
+            <div class="point">Supabase Auth replaced manually building login and session handling.</div>
+            <div class="point">Supabase Storage was used for product images.</div>
+            <div class="point">PostgREST generated API access from the database.</div>
+            <div class="point">Vitest and Playwright were used for testing.</div>
+            <div class="point">Leaflet and React-Leaflet supported map and delivery location features.</div>
+            <div class="point">Lucide React provided reusable icons.</div>
+          </div>
+        </article>
+        <div class="connection">
+          <strong>CPIT455 Connection</strong>
+          <p>Software reuse reduces development time and improves quality, but reused tools still need correct integration and validation.</p>
+        </div>
+        <article class="concept-card">
+          <h3>Contribution Paragraph</h3>
+          <p>Anas's contribution focused on software reuse in Usaruna. He studied how the system reused existing frameworks and services such as React, Vite, TailwindCSS, Supabase, PostgreSQL, Auth, Storage, Vitest, and Playwright. This helped show that software reuse is not only copying code, but choosing trusted components and integrating them correctly into the system.</p>
+        </article>
+        <article class="code-evidence">
+          <header>
+            <span>Evidence · Dependency Map</span>
+            <strong>package.json</strong>
+          </header>
+          <pre><code><span class="comment">// package.json - reused assets catalogue</span>
+{
+  <span class="str">"dependencies"</span>: {
+    <span class="comment">// Presentation layer</span>
+    <span class="str">"react"</span>: <span class="str">"^19.0.0"</span>,
+    <span class="str">"react-router-dom"</span>: <span class="str">"^6.22"</span>,
+    <span class="comment">// BaaS: auth, database, storage, API</span>
+    <span class="str">"@supabase/supabase-js"</span>: <span class="str">"^2.39"</span>,
+    <span class="comment">// Styling and reusable UI</span>
+    <span class="str">"tailwindcss"</span>: <span class="str">"^3.4"</span>,
+    <span class="str">"lucide-react"</span>: <span class="str">"^0.468"</span>
+  },
+  <span class="str">"devDependencies"</span>: {
+    <span class="str">"vite"</span>: <span class="str">"^5.1"</span>,
+    <span class="str">"vitest"</span>: <span class="str">"^1.3"</span>,
+    <span class="str">"@playwright/test"</span>: <span class="str">"^1.42"</span>
+  }
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="concept-section reveal" id="dependability">
+      <aside class="person-panel">
+        <span>Dependability / Reliability</span>
+        <h2>Khaled Baali</h2>
+        <p>Khaled focused on how Usaruna keeps checkout, stock, orders, and cart data correct.</p>
+      </aside>
+      <div class="concept-content">
+        <article class="concept-card">
+          <h3>Reliability Evidence</h3>
+          <div class="point-grid">
+            <div class="point">The place_order RPC handles checkout as one safe transaction.</div>
+            <div class="point">Checkout validates stock.</div>
+            <div class="point">Checkout creates the order.</div>
+            <div class="point">Checkout creates order items.</div>
+            <div class="point">Checkout decrements stock.</div>
+            <div class="point">Checkout clears the cart.</div>
+            <div class="point">Atomicity prevents partial orders if a step fails.</div>
+            <div class="point">Consistency protects the database from invalid states.</div>
+            <div class="point">Isolation uses SELECT ... FOR UPDATE row locking to prevent race conditions.</div>
+            <div class="point">Durability keeps committed orders stored.</div>
+            <div class="point">Hybrid cart improves reliability for guest and logged-in users.</div>
+            <div class="point">Live product rehydration avoids stale product names, prices, or stock.</div>
+            <div class="point">price_at_purchase keeps old orders correct even if product price changes later.</div>
+            <div class="point">Order item status tracking allows each producer to manage their own items.</div>
+          </div>
+        </article>
+        <div class="connection">
+          <strong>CPIT455 Connection</strong>
+          <p>Dependability is about whether users can trust the system to behave correctly when they rely on it.</p>
+        </div>
+        <article class="concept-card">
+          <h3>Contribution Paragraph</h3>
+          <p>Khaled's contribution focused on dependability and reliability in Usaruna. He studied the checkout process because it is one of the most critical parts of an e-commerce system. The place_order RPC checks stock, creates orders, updates inventory, and clears the cart in one controlled transaction. This helps prevent overselling, partial orders, and incorrect stock values.</p>
+        </article>
+        <article class="code-evidence">
+          <header>
+            <span>Evidence · CartContext.jsx</span>
+            <strong>Reliability logic</strong>
+          </header>
+          <pre><code><span class="comment">// Additive merge on login - CartContext.jsx</span>
+<span class="key">const</span> upsertPayload <span class="op">=</span> guestItems.<span class="fn">map</span>(item <span class="op">=&gt;</span> ({
+  user_id: userId,
+  product_id: item.id,
+  <span class="comment">// SUM quantities; never discard either cart</span>
+  quantity: (serverMap.<span class="fn">get</span>(item.id) <span class="op">??</span> 0) <span class="op">+</span> item.qty
+}));
+
+<span class="comment">// Live rehydration - single batch query</span>
+<span class="key">const</span> { data } <span class="op">=</span> <span class="key">await</span> supabase
+  .<span class="fn">from</span>(<span class="str">'products'</span>)
+  .<span class="fn">select</span>(<span class="str">'id,name,price,stock_quantity'</span>)
+  .<span class="fn">in</span>(<span class="str">'id'</span>, ids); <span class="comment">// always live</span>
+
+<span class="comment">// Checkout calls one database transaction</span>
+<span class="key">await</span> supabase.<span class="fn">rpc</span>(<span class="str">'place_order'</span>, {
+  p_user_id: userId,
+  p_items: cartItems
+});</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="concept-section reveal" id="security">
+      <aside class="person-panel">
+        <span>Security / Access Control</span>
+        <h2>Rami Jameel</h2>
+        <p>Rami focused on how Usaruna protects customer, producer, and order data.</p>
+      </aside>
+      <div class="concept-content">
+        <article class="concept-card">
+          <h3>Security Evidence</h3>
+          <div class="point-grid">
+            <div class="point">Supabase Auth handles user authentication and sessions.</div>
+            <div class="point">auth.uid() identifies the logged-in user.</div>
+            <div class="point">Row-Level Security policies control access at the database-row level.</div>
+            <div class="point">Customers can view only their own orders.</div>
+            <div class="point">Customers can view only order items belonging to their own orders.</div>
+            <div class="point">Producers can view, insert, update, and delete only their own products.</div>
+            <div class="point">Producer product permissions use a subquery bridge because products.producer_id references producer_profiles.id.</div>
+            <div class="point">Producers can view only their own sales and order items.</div>
+            <div class="point">Producers can update only their own order item status.</div>
+            <div class="point">SECURITY DEFINER is used in the checkout RPC with an authorization guard.</div>
+            <div class="point">Storage security protects product images.</div>
+            <div class="point">Security is enforced at the database level, not only by hiding buttons in the frontend.</div>
+          </div>
+        </article>
+        <div class="connection">
+          <strong>CPIT455 Connection</strong>
+          <p>Security is part of dependability because a system cannot be trusted if users can access or change data they should not access.</p>
+        </div>
+        <article class="concept-card">
+          <h3>Contribution Paragraph</h3>
+          <p>Rami's contribution focused on security and access control in Usaruna. He studied how Supabase Auth and Row-Level Security protect the platform. Since Usaruna has customers and producers using the same system, the database policies make sure each user only accesses the data they are allowed to access.</p>
+        </article>
+        <article class="code-evidence">
+          <header>
+            <span>Evidence · RLS Policies</span>
+            <strong>SQL</strong>
+          </header>
+          <pre><code><span class="comment">-- Sellers can only manage their own products</span>
+<span class="key">CREATE POLICY</span> <span class="str">"seller_owns_products"</span>
+  <span class="key">ON</span> products
+  <span class="key">FOR ALL</span>
+  <span class="key">USING</span> (auth.<span class="fn">uid</span>() <span class="op">=</span> seller_id)
+  <span class="key">WITH CHECK</span> (auth.<span class="fn">uid</span>() <span class="op">=</span> seller_id);
+
+<span class="comment">-- Buyers see only their own cart items</span>
+<span class="key">CREATE POLICY</span> <span class="str">"user_owns_cart"</span>
+  <span class="key">ON</span> cart_items
+  <span class="key">FOR ALL</span>
+  <span class="key">USING</span> (auth.<span class="fn">uid</span>() <span class="op">=</span> user_id);
+
+<span class="comment">-- RPC elevated scope, but still user-scoped</span>
+<span class="key">CREATE FUNCTION</span> place_order(...)
+<span class="key">SECURITY DEFINER</span>
+<span class="key">SET</span> search_path <span class="op">=</span> public <span class="key">AS</span> $$
+  <span class="comment">-- never trust frontend input alone</span>
+  <span class="key">WHERE</span> user_id <span class="op">=</span> auth.<span class="fn">uid</span>();
+$$;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="concept-section reveal" id="cloud">
+      <aside class="person-panel">
+        <span>Distributed / Cloud Architecture</span>
+        <h2>Ahmed Aljohani</h2>
+        <p>Ahmed focused on how Usaruna is organized as a cloud-based Backend-as-a-Service system.</p>
+      </aside>
+      <div class="concept-content">
+        <article class="concept-card">
+          <h3>Cloud Architecture Evidence</h3>
+          <div class="point-grid">
+            <div class="point">Usaruna uses Supabase Backend-as-a-Service instead of a traditional custom backend server.</div>
+            <div class="point">React, Vite, and TailwindCSS handle the frontend layer.</div>
+            <div class="point">Supabase PostgREST exposes database tables as API endpoints.</div>
+            <div class="point">The frontend communicates with Supabase through @supabase/supabase-js.</div>
+            <div class="point">PostgreSQL stores products, users, producer profiles, carts, orders, order items, cities, categories, and order status.</div>
+            <div class="point">Supabase Auth handles sessions.</div>
+            <div class="point">Supabase Storage stores product images.</div>
+            <div class="point">PostgreSQL RPC functions such as place_order handle critical business transactions.</div>
+            <div class="point">Frontend and backend services are separated, supporting easier deployment.</div>
+            <div class="point">Optimistic UI helps with network latency.</div>
+            <div class="point">Managed cloud services reduce infrastructure complexity.</div>
+          </div>
+        </article>
+        <div class="connection">
+          <strong>CPIT455 Connection</strong>
+          <p>Distributed software engineering studies systems whose parts run on different services and communicate over a network.</p>
+        </div>
+        <article class="concept-card">
+          <h3>Contribution Paragraph</h3>
+          <p>Ahmed's contribution focused on the distributed and cloud architecture of Usaruna. He studied how the system is divided between the React frontend and Supabase services such as PostgreSQL, Auth, Storage, PostgREST, and RPC functions. This helped show how modern web applications can be built using cloud-based services instead of a single custom backend server.</p>
+        </article>
+        <article class="code-evidence">
+          <header>
+            <span>Evidence · Architecture Diagram</span>
+            <strong>Layered system</strong>
+          </header>
+          <pre><code><span class="comment">Usaruna · Layered Cloud Architecture</span>
+
+┌─────────────────────────────────────┐
+│ <span class="fn">PRESENTATION LAYER</span>                  │
+│ React SPA (Vite + Tailwind)         │
+│ Stateless · CDN-deployed            │
+└─────────────────────────────────────┘
+                  │ HTTPS + JWT
+                  ▼
+┌─────────────────────────────────────┐
+│ <span class="op">SUPABASE CLOUD LAYER</span>                │
+│ ┌──────────┐   ┌─────────────────┐  │
+│ │ Auth     │   │ PostgREST API   │  │
+│ │ JWT      │   │ auto-generated  │  │
+│ └──────────┘   └─────────────────┘  │
+│ ┌──────────┐   ┌─────────────────┐  │
+│ │ Storage  │   │ PostgreSQL DB   │  │
+│ │ images   │   │ RLS + RPCs      │  │
+│ └──────────┘   └─────────────────┘  │
+└─────────────────────────────────────┘</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="concept-section reveal" id="testing">
+      <aside class="person-panel">
+        <span>Testing / Risk Analysis</span>
+        <h2>Bassam Barak</h2>
+        <p>Bassam focused on testing, quality checking, and identifying risks.</p>
+      </aside>
+      <div class="concept-content">
+        <article class="concept-card">
+          <h3>Testing and Risk Evidence</h3>
+          <div class="point-grid">
+            <div class="point">Vitest tests isolated JavaScript functions and utility logic.</div>
+            <div class="point">Integration testing validates interactions with Supabase, RLS policies, and RPC checkout behavior.</div>
+            <div class="point">Playwright tests full browser journeys like login, browsing, cart, checkout, and seller dashboard actions.</div>
+            <div class="point">Cart testing checks guest cart, authenticated cart, cart merge on login, quantity updates, and cart clearing.</div>
+            <div class="point">Checkout testing checks successful checkout, empty cart guard, out-of-stock error, stock decrement, order creation, and cart cleanup.</div>
+            <div class="point">Security testing checks that users cannot access data that does not belong to them.</div>
+            <div class="point">Seller dashboard testing checks that producers update only their own order items.</div>
+            <div class="point">Risk: overselling is reduced using SELECT ... FOR UPDATE and ACID transaction logic.</div>
+            <div class="point">Risk: unauthorized access is reduced using Supabase Auth and RLS.</div>
+            <div class="point">Risk: stale cart data is reduced by storing only product_id and quantity, then rehydrating live product data.</div>
+            <div class="point">Risk: demo failure is reduced by preparing a tested demo path and backup evidence.</div>
+          </div>
+        </article>
+        <div class="connection">
+          <strong>CPIT455 Connection</strong>
+          <p>Testing is evidence that the system does what the team claims. Risk analysis connects the project to real software engineering concerns.</p>
+        </div>
+        <article class="concept-card">
+          <h3>Contribution Paragraph</h3>
+          <p>Bassam's contribution focused on testing, quality, and risk analysis in Usaruna. He reviewed the main system flows and identified which parts needed evidence to prove they work correctly. He focused on login, cart behavior, checkout, stock updates, seller order status updates, and risks such as overselling, unauthorized access, stale cart data, and checkout failure.</p>
+        </article>
+        <article class="code-evidence">
+          <header>
+            <span>Evidence · Test Samples</span>
+            <strong>Vitest + Playwright</strong>
+          </header>
+          <pre><code><span class="comment">// Vitest - parseRpcError unit test</span>
+<span class="fn">describe</span>(<span class="str">'parseRpcError'</span>, () <span class="op">=&gt;</span> {
+  <span class="fn">it</span>(<span class="str">'maps OUT_OF_STOCK correctly'</span>, () <span class="op">=&gt;</span> {
+    <span class="key">const</span> result <span class="op">=</span> <span class="fn">parseRpcError</span>({
+      message: <span class="str">'OUT_OF_STOCK'</span>
+    });
+
+    <span class="fn">expect</span>(result.type).<span class="fn">toBe</span>(<span class="str">'OUT_OF_STOCK'</span>);
+    <span class="fn">expect</span>(result.action).<span class="fn">toBe</span>(<span class="str">'REMOVE_ITEM'</span>);
+  });
+});
+
+<span class="comment">// Playwright - guest-to-auth cart merge</span>
+<span class="fn">test</span>(<span class="str">'cart persists through login'</span>, <span class="key">async</span> ({ page }) <span class="op">=&gt;</span> {
+  <span class="key">await</span> page.<span class="fn">goto</span>(<span class="str">'/products'</span>);
+  <span class="key">await</span> page.<span class="fn">click</span>(<span class="str">'[data-testid=add-to-cart]'</span>);
+  <span class="key">await</span> <span class="fn">loginAs</span>(page, testUser);
+  <span class="key">await</span> <span class="fn">expect</span>(page.<span class="fn">locator</span>(<span class="str">'.cart-count'</span>))
+    .<span class="fn">toHaveText</span>(<span class="str">'1'</span>); <span class="comment">// merged</span>
+});</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="evidence-summary">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Evidence Summary</p>
+          <h2>Concepts, members, and proof points.</h2>
+        </div>
+        <p>The summary table shows how the group evidence connects each CPIT455 topic to a real part of Usaruna.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Member</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Software Reuse</td>
+              <td>Anas Ibrahim</td>
+              <td>React, Vite, TailwindCSS, Supabase, Auth, Storage, Vitest, Playwright</td>
+            </tr>
+            <tr>
+              <td>Dependability</td>
+              <td>Khaled Baali</td>
+              <td>place_order RPC, ACID checkout, stock validation, rollback, row locking</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>Rami Jameel</td>
+              <td>Supabase Auth, RLS policies, customer/producer permissions, SECURITY DEFINER guard</td>
+            </tr>
+            <tr>
+              <td>Cloud Architecture</td>
+              <td>Ahmed Aljohani</td>
+              <td>React frontend, Supabase BaaS, PostgreSQL, PostgREST, Auth, Storage, RPC</td>
+            </tr>
+            <tr>
+              <td>Testing/Risk</td>
+              <td>Bassam Barak</td>
+              <td>Vitest, Playwright, test cases, risk table, checkout/cart/security failure cases</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal" id="risk-table">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Risk Table</p>
+          <h2>Risks were connected to practical mitigations.</h2>
+        </div>
+        <p>These risks show why testing, security, and dependable checkout logic matter in a real multi-vendor marketplace.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Impact</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Overselling products</td>
+              <td>Stock becomes incorrect</td>
+              <td>place_order RPC with ACID transaction and SELECT ... FOR UPDATE</td>
+            </tr>
+            <tr>
+              <td>Unauthorized access</td>
+              <td>User data can be exposed</td>
+              <td>Supabase Auth and Row-Level Security</td>
+            </tr>
+            <tr>
+              <td>Stale cart data</td>
+              <td>Customer may see old price or stock</td>
+              <td>Store product_id and quantity, then rehydrate live product data</td>
+            </tr>
+            <tr>
+              <td>Checkout failure</td>
+              <td>Partial order or wrong inventory</td>
+              <td>Transaction rollback prevents partial updates</td>
+            </tr>
+            <tr>
+              <td>Producer changes another producer's order</td>
+              <td>Multi-vendor privacy issue</td>
+              <td>RLS restricts producers to their own order items</td>
+            </tr>
+            <tr>
+              <td>Demo failure</td>
+              <td>Presentation evidence may fail</td>
+              <td>Prepare tested demo path and backup screenshots/video</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal" id="reflection">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Group Reflection</p>
+          <h2>What the project taught us.</h2>
+        </div>
+        <p>This reflection connects the group work back to the course goal: moving from theory to practical proof.</p>
+      </div>
+      <article class="reflection">
+        <p>Through this project, we learned that software engineering is not only about building screens. It also includes choosing reusable tools, designing dependable checkout logic, protecting data through security policies, organizing cloud architecture, and proving system quality through testing and risk analysis. Each member focused on one concept and connected it to real evidence from Usaruna.</p>
+      </article>
+    </section>
+
+    <section class="section reveal">
+      <article class="conclusion">
+        <p class="section-label">Final Conclusion</p>
+        <h2>Usaruna turned course concepts into practical evidence.</h2>
+        <p>In conclusion, Usaruna helped us apply CPIT455 concepts in a practical system. The project shows evidence of software reuse, dependability, security, distributed cloud architecture, testing, and risk analysis. This matches the course goal of moving from theory to practical proof.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Usaruna Evidence Portfolio / CPIT455 Software Engineering II</p>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const revealItems = document.querySelectorAll(".reveal, .concept-section");
+    const navLinks = document.querySelectorAll("[data-nav]");
+    const memberLinks = document.querySelectorAll("[data-member-link]");
+    const sections = [...document.querySelectorAll("section[id]")];
+    const memberSectionIds = new Set(["reuse", "dependability", "security", "cloud", "testing"]);
+    const productPreview = document.querySelector(".product-preview");
+    const productArt = document.querySelector(".product-art");
+    const productTitle = document.querySelector("[data-product-title]");
+    const productDesc = document.querySelector("[data-product-desc]");
+    const productSeller = document.querySelector("[data-product-seller]");
+    const productRating = document.querySelector("[data-product-rating]");
+    const productPrice = document.querySelector("[data-product-price]");
+    const productProof = document.querySelector("[data-product-proof]");
+    const productTags = document.querySelector("[data-product-tags]");
+    const productDots = document.querySelectorAll("[data-product-dot]");
+    const productSlides = [
+      {
+        title: "Homemade Gift Box",
+        desc: "Family-made products are organized into a clear marketplace card for browsing and checkout.",
+        seller: "Verified family seller",
+        rating: "4.9 trust rating",
+        price: "89 SAR",
+        proof: "RPC Safe",
+        tags: ["Local", "In stock", "Secure"],
+        colors: ["#1fc7a1", "#38bdf8", "#f59e0b"]
+      },
+      {
+        title: "Saudi Sweets Tray",
+        desc: "A producer can list food products with stock, images, and customer-facing details.",
+        seller: "Kitchen producer",
+        rating: "Fresh today",
+        price: "120 SAR",
+        proof: "Stock live",
+        tags: ["Food", "Popular", "Tracked"],
+        colors: ["#f59e0b", "#fb7185", "#1fc7a1"]
+      },
+      {
+        title: "Handmade Craft Set",
+        desc: "Customers discover creative family products while RLS keeps producer data separated.",
+        seller: "Craft seller",
+        rating: "RLS protected",
+        price: "65 SAR",
+        proof: "Access scoped",
+        tags: ["Crafts", "Unique", "Protected"],
+        colors: ["#a855f7", "#38bdf8", "#facc15"]
+      },
+      {
+        title: "Traditional Wear Item",
+        desc: "Multi-vendor order items let each producer manage their own fulfillment status.",
+        seller: "Clothing seller",
+        rating: "Order split",
+        price: "145 SAR",
+        proof: "Seller scoped",
+        tags: ["Clothing", "Multi-vendor", "Ready"],
+        colors: ["#234a84", "#1fc7a1", "#ef4444"]
+      }
+    ];
+    let productIndex = 0;
+
+    window.addEventListener("pointermove", (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 2;
+      const y = (event.clientY / window.innerHeight - 0.5) * 2;
+
+      root.style.setProperty("--pattern-x", `${x * 24}px`);
+      root.style.setProperty("--pattern-y", `${y * 24}px`);
+      root.style.setProperty("--glow-x", `${50 + x * 16}%`);
+      root.style.setProperty("--glow-y", `${18 + y * 12}%`);
+    });
+
+    const updateScrollBackground = () => {
+      root.style.setProperty("--scroll-shift", `${Math.min(window.scrollY * 0.035, 90)}px`);
+    };
+
+    const setProductSlide = (index) => {
+      if (!productPreview || !productArt) {
+        return;
+      }
+
+      productIndex = index % productSlides.length;
+      const product = productSlides[productIndex];
+
+      productPreview.classList.remove("is-switching");
+      void productPreview.offsetWidth;
+      productPreview.classList.add("is-switching");
+
+      productTitle.textContent = product.title;
+      productDesc.textContent = product.desc;
+      productSeller.textContent = product.seller;
+      productRating.textContent = product.rating;
+      productPrice.textContent = product.price;
+      productProof.textContent = product.proof;
+      productTags.innerHTML = product.tags.map((tag) => `<span>${tag}</span>`).join("");
+      productArt.style.setProperty("--product-a", product.colors[0]);
+      productArt.style.setProperty("--product-b", product.colors[1]);
+      productArt.style.setProperty("--product-c", product.colors[2]);
+
+      productDots.forEach((dot) => {
+        dot.classList.toggle("is-active", Number(dot.dataset.productDot) === productIndex);
+      });
+    };
+
+    productDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        setProductSlide(Number(dot.dataset.productDot));
+      });
+    });
+
+    if (productPreview) {
+      setInterval(() => {
+        setProductSlide(productIndex + 1);
+      }, 3200);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    }, {
+      rootMargin: "-10% 0px -12% 0px",
+      threshold: 0.12
+    });
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    const setActiveLink = () => {
+      const focusLine = window.innerHeight * 0.35;
+      let activeId = "overview";
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+
+        if (rect.top <= focusLine && rect.bottom >= focusLine) {
+          activeId = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.nav === activeId);
+      });
+
+      memberLinks.forEach((link) => {
+        link.classList.toggle("is-active", memberSectionIds.has(activeId) && link.dataset.memberLink === activeId);
+      });
+    };
+
+    window.addEventListener("scroll", setActiveLink, { passive: true });
+    window.addEventListener("scroll", updateScrollBackground, { passive: true });
+    window.addEventListener("resize", setActiveLink);
+    updateScrollBackground();
+    setProductSlide(0);
+    setActiveLink();
+  </script>
+</body>
+</html>
